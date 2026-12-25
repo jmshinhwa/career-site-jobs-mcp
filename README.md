@@ -47,10 +47,14 @@ A real row from 25 December 2026, without the long ad text:
 
 On 24 December 2026 we read 6,021 UK job ads by employers that hold a licence to sponsor Skilled Worker visas. 5,289 of them, 88 %, didn't say a word about it. Whoever searches ads for "visa sponsorship" never sees those jobs. The register does know the employer.
 
+## Compared with two others
+
+The same question in three tools, one night, and where ours loses comes first: [COMPARISON.md](COMPARISON.md).
+
 ## Good to know
 
 - One job posted for a hundred cities is one row and one charge.
-- It reads Greenhouse, Lever, Ashby, Teamtailor and a part of Workable. Workday, Oracle and SAP are not in it.
+- It reads Oracle Recruiting, Greenhouse, Lever, Ashby, Teamtailor, Recruitee, Personio and a part of Workable: 12,700 employers with 601,940 open job ads, counted 24 to 26 December 2026. Workday and SAP are not in it.
 - A licence means an employer may sponsor. It is not a promise for this job.
 
 Made by Rulestamp. Not connected to Apify's staff, to any government or to the employers listed.

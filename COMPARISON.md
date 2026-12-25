@@ -1,0 +1,44 @@
+# One question, three job tools, one night
+
+We make the first of these tools, so read our column twice.
+
+**The question:** "data analyst", United Kingdom, at most 40 jobs. Three tools on Apify that read company career sites, one run each, between 00:56 and 01:48 on 26 December 2026 (Korean time), on Apify's free plan.
+
+## Where ours loses
+
+- **21 of factpipe's 40 jobs are not in ours**, even when ours runs without the limit of 40. 17 of them sit on Workable, where we have read only 259 employers so far, because Workable asked us to go slower. One is on Workday, which we don't read. Two are employers on Oracle we don't have yet. One is a "Performance Analyst", which our title rule does not count as a data analyst.
+- **6 of yugenox's 40 are not in ours.** Two are employers we don't have yet. Two have titles our rule leaves out, "Portfolio Data Operations Analyst" and "Data Center Energy Analyst". One was posted after we last read that employer. One is a paid research study on a board with thousands of them, which we leave out unless you ask for it.
+- **factpipe also looks at the department.** Five of its 40 came that way, for example a "Senior BI Analyst". Ours looks at the title, or at the whole ad if you ask for it.
+
+## The numbers
+
+| | Career Site Jobs API (ours) | yugenox, ATS Jobs Search | factpipe, Career Site Jobs API |
+| --- | ---: | ---: | ---: |
+| Seconds | 19 | 70 | 87 |
+| Charged | $0.049 | $0.08 | $0.29 |
+| Jobs returned | 40 | 40 | 40 |
+| Both words in the title | 40 | 40 | 35 |
+| Jobs with pay | 12 | 2 | 6 |
+| Jobs with a visa answer | 40 | 0 | 2 |
+| Posted before June 2026 | 0 | 1 | 3 |
+
+yugenox was run with its switch for ad texts off. It may find more pay with the texts. It has no visa column.
+
+## Who has whose jobs
+
+| | in ours, run without the limit |
+| --- | ---: |
+| yugenox's 40 | 34 |
+| factpipe's 40 | 19 |
+
+Without the limit ours returned 56 jobs, on our own computer, a few minutes after the other runs. 34 of the 56 are among yugenox's 40 and 19 among factpipe's 40. That does not mean the others lack the rest: both were stopped at 40, so nobody can tell from this.
+
+## Three things we noticed while reading the rows
+
+- One employer in factpipe's list is called "hdhe". The ad behind it is from **Sainsbury's**. The letters are the address of its career site.
+- yugenox lists a job in Sydney among those for the United Kingdom.
+- The oldest ad came from factpipe: 25 April 2025.
+
+## What this comparison cannot tell
+
+One question, one country, one night. A slow run is not a slow tool, and all three change every week. Prices are those of the free plan. The rows of all three runs are kept, and if you make one of these tools and something here is wrong, open an issue: we run it again.
