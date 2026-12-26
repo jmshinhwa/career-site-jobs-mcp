@@ -24,6 +24,8 @@ We make the first of these tools, so read our column twice.
 
 yugenox was run with its switch for ad texts off. It may find more pay with the texts. It has no visa column.
 
+Charged is the whole bill, the start of the run included. A visa answer is what the ad says or, if the ad is silent, what the official UK sponsor list says about the employer. "Not on the list" counts as an answer too, a licence is not a promise, and our rules can misread an ad: that is why the sentence stands in the row.
+
 ## Who has whose jobs
 
 | | in ours, run without the limit |
@@ -38,6 +40,12 @@ Without the limit ours returned 56 jobs, on our own computer, a few minutes afte
 - One employer in factpipe's list is called "hdhe". The ad behind it is from **Sainsbury's**. The letters are the address of its career site.
 - yugenox lists a job in Sydney among those for the United Kingdom.
 - The oldest ad came from factpipe: 25 April 2025.
+
+## What we changed in ours after that night
+
+- A minimum pay is now counted in your currency, with the European Central Bank's rate of the last working day. Before, 60,000 meant 60,000 of whatever the ad was written in.
+- We read all 370 sentences behind a "yes" to sponsoring on our map. 28 were no yes at all and 42 had a condition. Mended, and "only ads that say yes" is now a choice of its own.
+- "At most so many per employer" counts the employer, not each of its job boards.
 
 ## What this comparison cannot tell
 
