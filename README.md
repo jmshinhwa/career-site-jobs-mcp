@@ -1,10 +1,43 @@
-# Career site jobs for Claude, Cursor and other AI agents
+# Career site jobs API: examples for n8n, Python and Claude (by Rulestamp)
 
-One line connects your assistant to open jobs from company career sites: search by job title and place, get pay in your currency, the apply link and, on every row, what the ad or the official sponsor list says about a visa.
+Pull clean, deduplicated open jobs directly from 13,062 company career sites (617,266 open ads, counted 24 to 26 December 2026) via Apify or MCP, with currency-normalized salary floors and, for jobs in the UK, the Netherlands and Canada, a check against the official list of visa sponsors.
 
-There is no server to run here. This repository only holds the connection to [Career Site Jobs API](https://apify.com/rulestamp/career-site-jobs-api) on Apify, through Apify's own MCP address. You need an Apify account. Its free plan is enough to try: a job costs $0.0012, a run $0.001 to start, so 100 jobs are $0.121.
+What you stop paying for when you leave a multi-city scraper:
 
-## Connect
+- The same role listed in many cities = billed once. One software company had 406 ads online for four jobs. They came back as 8 rows, not 406 (25 December 2026).
+- Closed jobs are reported at zero cost, so you can take them down.
+- Real currency conversion across 30 currencies, at the European Central Bank's reference rates.
+- $0.0012 per job (pay per event). A run that finds nothing costs its $0.001 start, and nothing else.
+
+| Copy and paste | What it does |
+|---|---|
+| [examples/n8n/new-and-closed-jobs.json](examples/n8n/new-and-closed-jobs.json) | Every morning at seven: new jobs go one way, closed jobs the other. Import it, add your Apify token, connect your board |
+| [examples/python/new_and_closed_jobs.py](examples/python/new_and_closed_jobs.py) | Keeps a `jobs.csv` up to date: new jobs in, closed jobs out. Python 3.9, nothing to install |
+| [examples/inputs](examples/inputs) | Ten searches that work, from 2027 internships to Teamtailor, Personio and Oracle career pages, with what each one brought |
+| [Claude and Cursor](#connect-claude-cursor-and-other-agents) | One line, then ask in plain words |
+
+You need an Apify account. Its free plan is enough to try. There is no server to run here: everything calls [Career Site Jobs API](https://apify.com/rulestamp/career-site-jobs-api) on Apify.
+
+## The morning run in n8n
+
+1. In n8n, *Import from file* and take `new-and-closed-jobs.json`.
+2. Open **Ask for new and closed jobs**, create a *Header Auth* credential: name `Authorization`, value `Bearer` and your Apify token.
+3. In the same node, change the job titles and places. That is your niche.
+4. Press **Try it now**. The first run brings what is open today, up to your maximum. From then on you get only jobs you have not had, and the ones that have closed.
+5. Connect your board to **Put these up** (insert, with `jobKey` as the key) and **Take these down** (delete by `jobKey`).
+
+A job is reported as closed only when the employer's page could be read again. No answer proves nothing.
+
+## The same in Python
+
+```bash
+export APIFY_TOKEN=...
+python examples/python/new_and_closed_jobs.py examples/inputs/software-engineering-internships-2027.json
+```
+
+It prints one line, for example `2 new, 3 closed, 47 open in jobs.csv`. If Apify answers with an error, your file stays as it was.
+
+## Connect Claude, Cursor and other agents
 
 **Claude Code**
 
@@ -20,7 +53,7 @@ claude mcp add --transport http career-jobs "https://mcp.apify.com?tools=rulesta
 
 Sign in to Apify when asked. Other clients that speak MCP over HTTP take the same address.
 
-## Then ask
+### Then ask
 
 > Which data analyst jobs in the UK are open today at employers who can sponsor a visa? Show pay and the reason.
 
@@ -53,7 +86,7 @@ The same question in three tools, one night, and where ours loses comes first: [
 
 ## Good to know
 
-- One job posted for a hundred cities is one row and one charge.
+- One job posted for many cities is one row and one charge. If the ads differ, for example in pay, they stay apart.
 - Pay from any country also comes in your currency, with the European Central Bank's rate and its day in the row.
 - It reads Oracle Recruiting, Greenhouse, Lever, Ashby, Teamtailor, Recruitee, Personio and a part of Workable: 13,000 employers with 617,266 open job ads, counted 24 to 26 December 2026. Workday and SAP are not in it.
 - A licence means an employer may sponsor. It is not a promise for this job.

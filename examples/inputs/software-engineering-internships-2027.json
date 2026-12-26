@@ -1,0 +1,16 @@
+{
+  "keywords": [
+    "software engineer intern",
+    "data science intern",
+    "machine learning intern",
+    "hardware engineer intern",
+    "product manager intern"
+  ],
+  "locations": [
+    "United States",
+    "Canada"
+  ],
+  "onlyNew": true,
+  "maxJobs": 50,
+  "maxJobsPerCompany": 2
+}

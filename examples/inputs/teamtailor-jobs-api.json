@@ -1,0 +1,11 @@
+{
+  "targets": [
+    "https://teamviewer.teamtailor.com",
+    "https://schibsted.teamtailor.com",
+    "https://tradingview.teamtailor.com",
+    "https://foodora.teamtailor.com",
+    "https://iqm.teamtailor.com"
+  ],
+  "maxJobs": 50,
+  "maxJobsPerCompany": 10
+}

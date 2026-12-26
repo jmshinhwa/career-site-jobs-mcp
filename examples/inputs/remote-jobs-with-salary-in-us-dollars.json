@@ -1,0 +1,17 @@
+{
+  "keywords": [
+    "software engineer",
+    "product manager",
+    "product designer"
+  ],
+  "locations": [
+    "Remote"
+  ],
+  "workplaceTypes": [
+    "remote"
+  ],
+  "onlyWithSalary": true,
+  "payCurrency": "USD",
+  "maxJobs": 50,
+  "maxJobsPerCompany": 2
+}

@@ -1,0 +1,12 @@
+{
+  "targets": [
+    "stripe.com",
+    "Monzo",
+    "https://jobs.lever.co/palantir",
+    "https://jobs.ashbyhq.com/openai",
+    "Epic Games"
+  ],
+  "onlyNew": true,
+  "maxJobs": 50,
+  "maxJobsPerCompany": 10
+}

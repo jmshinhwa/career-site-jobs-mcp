@@ -1,0 +1,21 @@
+{
+  "keywords": [
+    "nurse",
+    "care assistant",
+    "physiotherapist"
+  ],
+  "locations": [
+    "United Kingdom",
+    "Ireland"
+  ],
+  "excludeKeywords": [
+    "nursery",
+    "veterinary",
+    "dental",
+    "animal"
+  ],
+  "onlyNew": true,
+  "postedWithinDays": 30,
+  "maxJobs": 50,
+  "maxJobsPerCompany": 3
+}

@@ -1,0 +1,15 @@
+{
+  "targets": [
+    "Hilton",
+    "IHG"
+  ],
+  "keywords": [
+    "front desk",
+    "housekeeping"
+  ],
+  "locations": [
+    "United States"
+  ],
+  "maxJobs": 50,
+  "maxJobsPerCompany": 25
+}

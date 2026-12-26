@@ -1,0 +1,257 @@
+{
+  "name": "Job board: new jobs in, closed jobs out, every morning at seven",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "c1b7a0e2-0000-4000-8000-000000000001",
+      "name": "Every morning at seven",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "c1b7a0e2-0000-4000-8000-000000000006",
+      "name": "Try it now",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rulestamp~career-site-jobs-api/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"keywords\": [\n    \"software engineer intern\",\n    \"data science intern\",\n    \"machine learning intern\",\n    \"hardware engineer intern\",\n    \"product manager intern\"\n  ],\n  \"locations\": [\n    \"United States\",\n    \"Canada\"\n  ],\n  \"onlyNew\": true,\n  \"maxJobs\": 50,\n  \"maxJobsPerCompany\": 2\n}",
+        "options": {
+          "timeout": 320000
+        }
+      },
+      "id": "c1b7a0e2-0000-4000-8000-000000000002",
+      "name": "Ask for new and closed jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "notes": "Credential: Header Auth. Name = Authorization, Value = Bearer YOUR_APIFY_TOKEN. Change the titles and places in the body: that is your niche."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.change }}",
+              "rightValue": "closed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c1b7a0e2-0000-4000-8000-000000000003",
+      "name": "New or closed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d0",
+              "name": "jobKey",
+              "value": "={{ $json.jobKey }}",
+              "type": "string"
+            },
+            {
+              "id": "d1",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "d2",
+              "name": "company",
+              "value": "={{ $json.company }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c1b7a0e2-0000-4000-8000-000000000004",
+      "name": "Take these down",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        -120
+      ],
+      "notes": "Connect your board here: delete by jobKey."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "u0",
+              "name": "jobKey",
+              "value": "={{ $json.jobKey }}",
+              "type": "string"
+            },
+            {
+              "id": "u1",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "u2",
+              "name": "company",
+              "value": "={{ $json.company }}",
+              "type": "string"
+            },
+            {
+              "id": "u3",
+              "name": "location",
+              "value": "={{ $json.location }}",
+              "type": "string"
+            },
+            {
+              "id": "u4",
+              "name": "salary",
+              "value": "={{ $json.salary }}",
+              "type": "string"
+            },
+            {
+              "id": "u5",
+              "name": "visa",
+              "value": "={{ $json.visa }}",
+              "type": "string"
+            },
+            {
+              "id": "u6",
+              "name": "postedAt",
+              "value": "={{ $json.postedAt }}",
+              "type": "string"
+            },
+            {
+              "id": "u7",
+              "name": "applyBy",
+              "value": "={{ $json.applyBy }}",
+              "type": "string"
+            },
+            {
+              "id": "u8",
+              "name": "applyUrl",
+              "value": "={{ $json.applyUrl }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c1b7a0e2-0000-4000-8000-000000000005",
+      "name": "Put these up",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        120
+      ],
+      "notes": "Connect your board here: insert, with jobKey as the key."
+    }
+  ],
+  "connections": {
+    "Every morning at seven": {
+      "main": [
+        [
+          {
+            "node": "Ask for new and closed jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask for new and closed jobs": {
+      "main": [
+        [
+          {
+            "node": "New or closed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New or closed?": {
+      "main": [
+        [
+          {
+            "node": "Take these down",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Put these up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Try it now": {
+      "main": [
+        [
+          {
+            "node": "Ask for new and closed jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

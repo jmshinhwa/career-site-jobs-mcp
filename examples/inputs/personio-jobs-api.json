@@ -1,0 +1,11 @@
+{
+  "targets": [
+    "https://zahneinsgmbh.jobs.personio.de",
+    "https://miles-mobility.jobs.personio.de",
+    "https://swissbit.jobs.personio.de",
+    "https://zollsoft.jobs.personio.com",
+    "https://lavera.jobs.personio.de"
+  ],
+  "maxJobs": 50,
+  "maxJobsPerCompany": 10
+}
