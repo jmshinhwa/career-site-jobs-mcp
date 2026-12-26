@@ -6,7 +6,7 @@ We make the first of these tools, so read our column twice.
 
 ## Where ours loses
 
-*These numbers are from that night. Since then we have read 359 more employers on Workable. On 26 December at 12:17 (Korean time) ours, asked again without the limit, had **30 of factpipe's 40 jobs instead of 19**, and 34 of yugenox's 40 as before. The other two were not asked again.*
+*These numbers are from that night. Since then we have read 359 more employers on Workable. On 26 December at 13:11 (Korean time) ours, asked again on Apify without the limit, had **32 of factpipe's 40 jobs instead of 19**, and 34 of yugenox's 40 as before. Of the eight still missing, one is on Workday, two belong to employers on Oracle we don't have yet, and five have a title our rule leaves out, like "Senior BI Analyst". The other two tools were not asked again.*
 
 - **21 of factpipe's 40 jobs are not in ours**, even when ours runs without the limit of 40. 17 of them sit on Workable, where we have read only 259 employers so far, because Workable asked us to go slower. One is on Workday, which we don't read. Two are employers on Oracle we don't have yet. One is a "Performance Analyst", which our title rule does not count as a data analyst.
 - **6 of yugenox's 40 are not in ours.** Two are employers we don't have yet. Two have titles our rule leaves out, "Portfolio Data Operations Analyst" and "Data Center Energy Analyst". One was posted after we last read that employer. One is a paid research study on a board with thousands of them, which we leave out unless you ask for it.
