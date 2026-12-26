@@ -55,7 +55,7 @@ The same question in three tools, one night, and where ours loses comes first: [
 
 - One job posted for a hundred cities is one row and one charge.
 - Pay from any country also comes in your currency, with the European Central Bank's rate and its day in the row.
-- It reads Oracle Recruiting, Greenhouse, Lever, Ashby, Teamtailor, Recruitee, Personio and a part of Workable: 12,700 employers with 601,940 open job ads, counted 24 to 26 December 2026. Workday and SAP are not in it.
+- It reads Oracle Recruiting, Greenhouse, Lever, Ashby, Teamtailor, Recruitee, Personio and a part of Workable: 13,000 employers with 617,266 open job ads, counted 24 to 26 December 2026. Workday and SAP are not in it.
 - A licence means an employer may sponsor. It is not a promise for this job.
 
 Made by Rulestamp. Not connected to Apify's staff, to any government or to the employers listed.
