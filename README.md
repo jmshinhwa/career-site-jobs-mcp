@@ -24,6 +24,8 @@ You need an Apify account. Its free plan is enough to try. There is no server to
 
 ## The morning run in n8n
 
+[Open the prefilled new-and-closed jobs example on Apify](https://apify.com/rulestamp/career-site-jobs-api/examples/job-board-feed-new-and-closed-jobs?utm_source=github&utm_medium=docs&utm_campaign=jobs_first_ten&utm_content=setup_readme) before importing the workflow. Check the output against the two operations your board needs: add new postings and take down closed ones.
+
 1. In n8n, *Import from file* and take `new-and-closed-jobs.json`.
 2. Open **Ask for new and closed jobs**, create a *Header Auth* credential: name `Authorization`, value `Bearer` and your Apify token.
 3. In the same node, change the job titles and places. That is your niche.

@@ -4,6 +4,8 @@ We make the first of these tools, so read our column twice.
 
 **The question:** "data analyst", United Kingdom, at most 40 jobs. Three tools on Apify that read company career sites, one run each, between 00:56 and 01:48 on 26 December 2026 (Korean time), on Apify's free plan.
 
+[Open our Actor on Apify](https://apify.com/rulestamp/career-site-jobs-api?utm_source=github&utm_medium=docs&utm_campaign=jobs_first_ten&utm_content=bench_comparison) and enter `data analyst` in the Console input, `United Kingdom`, and a maximum of `40` jobs to try this search today. Open an application link and inspect the reason behind any sponsorship result you would show to an applicant.
+
 ## Where ours loses
 
 *These numbers are from that night. Since then we have read 359 more employers on Workable. On 26 December at 13:11 (Korean time) ours, asked again on Apify without the limit, had **32 of factpipe's 40 jobs instead of 19**, and 34 of yugenox's 40 as before. Of the eight still missing, one is on Workday, two belong to employers on Oracle we don't have yet, and five have a title our rule leaves out, like "Senior BI Analyst". The other two tools were not asked again.*
