@@ -1,6 +1,30 @@
-# One question, three job tools, one night
+# One question, same minute: Rulestamp vs #1 and two other career-site job APIs
 
-We make the first of these tools, so read our column twice.
+We make **Rulestamp Career Site Jobs API (`rulestamp/career-site-jobs-api`)**, so read our column twice.
+
+## Head-to-head with #1 (`fantastic-jobs/career-site-job-listing-api`), 49 seconds apart
+
+**The question:** `"nurse"`, `"Texas"`, 20 rows with salary (our minimum set to `$80,000`; `#1` has no minimum-salary field so `hasSalary: true` was used). Both run on Apify's free plan on **26 December 2026** (`05:02:51Z` and `05:03:40Z`), open-link status checked 4 minutes later and re-checked live on **29 December 2026**.
+
+| Metric | `rulestamp/career-site-jobs-api` (ours) | `fantastic-jobs/career-site-job-listing-api` (#1, 1,671 users/30d) |
+| --- | ---: | ---: |
+| **Price for this 20-job run (Free/Starter)** | **$0.025** ($1.20 / 1,000 flat) | **$0.25** ($12.00 / 1,000 Free/Starter; $6 Silver; $4 Gold) |
+| **Open links 4 min after run (26 Dec)** | **20 / 20 open** | 15 page opens, **4 already "no longer available"**, 1 HTTP 403 |
+| **Open links re-checked 3 days later (29 Dec)** | **20 / 20 open** | 17 open, **2 "no longer available"**, 1 HTTP 403 |
+| **Runtime** | **5.3 seconds** | 34.1 seconds |
+| **Rows meeting ≥ $80,000/yr** | **20 / 20** (exact `minSalary` + ECB conversion) | **8 / 20** (no `minSalary` field; 12 rows were $39k–$75k/yr) |
+| **Exact duplicate job rows billed twice** | **0** (multi-city duplicates collapsed) | **3 pairs** (6 of 20 rows duplicated same role/employer/pay) |
+| **Employers in 20 rows** | **14** in v0.2.18 (up from 3 in v0.2.16 after employer round-robin fix) | 6 (Hireology, SuccessFactors, CareerPlug, OracleCloud, ClearCompany, Jobvite) |
+| **Visa field** | Text evidence (`visaWhy`) + UK/NL/CA official sponsor registers | `ai_visa_sponsorship` boolean (`False` on all 20 rows; no register) |
+| **ATS coverage (where #1 wins)** | **8 ATS, 13,062 employers, 617,266 ads** (no Workday/SuccessFactors/iCIMS) | **106 ATS, 320,000+ career sites** + 58 AI/LinkedIn-enriched fields |
+
+**Where we win:** 10× lower cost on Free/Starter ($1.20 vs $12.00 per 1,000), 20/20 live-verified open links (and closed jobs returned free on daily runs), exact currency-converted salary floors, zero duplicate billing, and UK/NL/CA government sponsor register evidence.
+
+**Where #1 wins — and the one step that closes our gap fastest:** `#1` covers 106 ATS platforms (320,000+ career sites) and adds 58 AI/LinkedIn fields. Notice that 4 of `#1`'s 20 Texas nurse rows (`Ascension`) live on **Oracle Cloud**, an ATS we already support, and 17 of factpipe's missing UK jobs below live on **Workable**. Our next release (`map_1228`, verified locally at **15,153 boards / 715,738 ads**, held for our 8–9 January trial review) adds +1,862 Workable boards (+98,472 ads) and we are expanding US healthcare/enterprise Oracle Recruiting coverage next.
+
+---
+
+## Earlier test: "data analyst", United Kingdom, 40 jobs (three tools, one night)
 
 **The question:** "data analyst", United Kingdom, at most 40 jobs. Three tools on Apify that read company career sites, one run each, between 00:56 and 01:48 on 26 December 2026 (Korean time), on Apify's free plan.
 
