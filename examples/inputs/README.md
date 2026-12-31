@@ -1,6 +1,6 @@
 # Ten searches that work
 
-Each file is the input for one run. Paste it into the JSON tab of [Career Site Jobs API](https://apify.com/rulestamp/career-site-jobs-api), hand it to the [Python example](../python/new_and_closed_jobs.py), or put it into the body of the [n8n workflow](../n8n/new-and-closed-jobs.json). Every one stops at 50 jobs, so it costs $0.061 at most.
+Each file is the input for one run. Paste it into the JSON tab of [Job Postings API](https://apify.com/rulestamp/career-site-jobs-api), hand it to the [Python example](../python/new_and_closed_jobs.py), or put it into the body of the [n8n workflow](../n8n/new-and-closed-jobs.json). Every one stops at 50 jobs, so it costs $0.061 at most.
 
 What came back is from one try each on 26 December 2026, on our own machine. Your day will differ, that is the point of it.
 

@@ -1,6 +1,6 @@
 # One question, same minute: Rulestamp vs #1 and two other career-site job APIs
 
-We make **Rulestamp Career Site Jobs API (`rulestamp/career-site-jobs-api`)**, so read our column twice.
+We make **Rulestamp Job Postings API (`rulestamp/career-site-jobs-api`)**, so read our column twice.
 
 ## Head-to-head with #1 (`fantastic-jobs/career-site-job-listing-api`), 49 seconds apart
 
@@ -40,7 +40,7 @@ We make **Rulestamp Career Site Jobs API (`rulestamp/career-site-jobs-api`)**, s
 
 ## The numbers
 
-| | Career Site Jobs API (ours) | yugenox, ATS Jobs Search | factpipe, Career Site Jobs API |
+| | Job Postings API (ours) | yugenox, ATS Jobs Search | factpipe, Career Site Jobs API |
 | --- | ---: | ---: | ---: |
 | Seconds | 19 | 70 | 87 |
 | Charged | $0.049 | $0.08 | $0.29 |

@@ -3,7 +3,7 @@ name: career-site-jobs-api
 description: Pull live, deduplicated open job postings directly from 13,062 company career sites (Greenhouse, Lever, Ashby, Oracle Recruiting, Teamtailor, Recruitee, Personio, Workable) via Rulestamp's Apify Job Postings API or MCP, with ECB currency-normalized salary floors, daily new/closed job tracking, and UK/Netherlands/Canada official visa sponsor register checks. Use when a user asks for live open jobs, a LinkedIn/Indeed jobs scraper alternative, daily job board feeds, hiring signals by company, or visa-sponsored roles with verifiable evidence.
 ---
 
-# Career Site Jobs API (Job Postings API by Rulestamp)
+# Job Postings API: Career Site Jobs & Visa Sponsorship Check (by Rulestamp)
 
 Read open jobs live from employers' own ATS career pages instead of stale aggregator indexes. Every multi-city duplicate of the same role is merged into one row and billed once ($0.0012/job, $0.001 actor start); closed jobs on scheduled `onlyNew` runs are reported free.
 
